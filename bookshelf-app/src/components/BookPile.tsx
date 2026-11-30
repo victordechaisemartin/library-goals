@@ -37,6 +37,7 @@ export function BookPiles({ unread, onOpen }: { unread: Book[]; onOpen: (id: str
                 >
                   <span className="pile-title">{b.title}</span>
                   {t >= 22 && <span className="pile-author">{b.author.split(' ').slice(-1)[0]}</span>}
+                  {b.currentlyReading && <span className="pile-bookmark" aria-hidden />}
                 </button>
               );
             })}

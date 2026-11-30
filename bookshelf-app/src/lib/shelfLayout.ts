@@ -133,11 +133,19 @@ export const PILE_SPOTS = [452, 868, 120, 1170];
 export const PILE_MAX_HEIGHT = 200;
 
 export function layoutPiles(unread: Book[]) {
-  const sorted = [...unread].sort((a, b) => a.addedAt.localeCompare(b.addedAt));
+  // Priority: oldest regular → pinned (onDesk) → currently reading (always on top of pile 0)
+  const reading = unread.filter((b) => b.currentlyReading);
+  const pinned  = unread.filter((b) => b.onDesk && !b.currentlyReading);
+  const rest    = unread.filter((b) => !b.onDesk && !b.currentlyReading)
+    .sort((a, b) => a.addedAt.localeCompare(b.addedAt));
+  const sorted  = [...rest, ...pinned, ...reading];
+
+  // Reverse-fill so highest-priority books land at the TOP of pile 0.
+  const toFill = [...sorted].reverse();
   const stacks: Book[][] = [[]];
   let h = 0;
   let hidden = 0;
-  for (const book of sorted) {
+  for (const book of toFill) {
     const t = thickness(book.pages);
     if (h + t > PILE_MAX_HEIGHT && stacks[stacks.length - 1].length > 0) {
       if (stacks.length >= PILE_SPOTS.length) {
@@ -150,5 +158,7 @@ export function layoutPiles(unread: Book[]) {
     stacks[stacks.length - 1].push(book);
     h += t;
   }
+  // Re-invert each stack: reading ends up last (= top, with column-reverse flex).
+  stacks.forEach((s) => s.reverse());
   return { stacks, hidden };
 }

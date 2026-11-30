@@ -7,6 +7,7 @@ import { BookModal } from './components/BookModal';
 import { AddBookModal } from './components/AddBookModal';
 import { flyBook } from './lib/flight';
 import { mapNotionBooks, normalizeForCompare } from './data/notion-import';
+import { ToReadDrawer } from './components/ToReadDrawer';
 
 type PendingFlight = { id: string; from: DOMRect; to: 'shelf' | 'pile' } | null;
 
@@ -19,6 +20,7 @@ export default function App() {
   const [adding, setAdding] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const pending = useRef<PendingFlight>(null);
 
   useEffect(() => {
@@ -65,7 +67,7 @@ export default function App() {
     <>
       <Room>
         <Library readBooks={read} onOpen={setOpenId} />
-        <Desk books={lib.books} onOpen={setOpenId} onAdd={() => setAdding(true)} />
+        <Desk books={lib.books} onOpen={setOpenId} onAdd={() => setAdding(true)} onOpenDrawer={() => setDrawerOpen(true)} />
       </Room>
 
       <div className="toolbar">
@@ -105,6 +107,12 @@ export default function App() {
             setOpenId(null);
             lib.removeBook(openBook.id);
           }}
+          onSetReading={(on) => {
+            lib.setReading(openBook.id, on);
+          }}
+          onToggleOnDesk={() => {
+            lib.toggleOnDesk(openBook.id);
+          }}
         />
       )}
 
@@ -115,6 +123,14 @@ export default function App() {
             setAdding(false);
             lib.addBook(b);
           }}
+        />
+      )}
+
+      {drawerOpen && (
+        <ToReadDrawer
+          books={lib.books.filter((b) => b.status === 'unread')}
+          onOpen={setOpenId}
+          onClose={() => setDrawerOpen(false)}
         />
       )}
 

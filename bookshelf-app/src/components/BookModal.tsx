@@ -114,6 +114,8 @@ export function BookModal({
   onUpdate,
   onBackToDesk,
   onRemove,
+  onSetReading,
+  onToggleOnDesk,
 }: {
   book: Book;
   onClose: () => void;
@@ -121,6 +123,8 @@ export function BookModal({
   onUpdate: (patch: Partial<Book>) => void;
   onBackToDesk: () => void;
   onRemove: () => void;
+  onSetReading?: (on: boolean) => void;
+  onToggleOnDesk?: () => void;
 }) {
   const [mode, setMode] = useState<Mode>('view');
   const [confirmRemove, setConfirmRemove] = useState(false);
@@ -169,6 +173,16 @@ export function BookModal({
 
           <footer className="card-actions">
             {!isRead && <button className="btn btn-primary" onClick={() => setMode('markRead')}>✓ I've read it</button>}
+            {!isRead && onSetReading && (
+              <button className="btn" onClick={() => { onSetReading(!book.currentlyReading); onClose(); }}>
+                {book.currentlyReading ? '📖 Stop reading' : "I'm reading this"}
+              </button>
+            )}
+            {!isRead && onToggleOnDesk && (
+              <button className="btn" onClick={() => { onToggleOnDesk(); onClose(); }}>
+                {book.onDesk ? 'Take off my desk' : 'Put on my desk'}
+              </button>
+            )}
             <button className="btn" onClick={() => setMode('edit')}>Edit</button>
             {isRead && <button className="btn" onClick={onBackToDesk}>Back to the desk</button>}
             <span className="spacer" />

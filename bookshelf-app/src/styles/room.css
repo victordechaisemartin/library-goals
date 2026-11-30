@@ -663,3 +663,32 @@ body { font-family: var(--serif); background: #15100b; }
     radial-gradient(ellipse 55% 48% at 50% 0%, rgba(255,195,90,0.28) 0%, transparent 70%),
     radial-gradient(ellipse 30% 25% at 50% 0%, rgba(255,210,110,0.14) 0%, transparent 55%);
 }
+
+/* Bookmark ribbon for currently-reading book */
+.pile-bookmark {
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  width: 10px;
+  height: 20px;
+  background: #c0392b;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Cabinet drawer button reset */
+button.cabinet-door {
+  appearance: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+button.cabinet-door:hover .knob,
+button.cabinet-door:focus-visible .knob {
+  background: #c8a060;
+}
+button.cabinet-door:focus-visible {
+  outline: 2px solid rgba(255,255,255,0.7);
+  outline-offset: -2px;
+}

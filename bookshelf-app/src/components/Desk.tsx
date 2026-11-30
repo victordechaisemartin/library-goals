@@ -29,10 +29,12 @@ export function Desk({
   books,
   onOpen,
   onAdd,
+  onOpenDrawer,
 }: {
   books: Book[];
   onOpen: (id: string) => void;
   onAdd: () => void;
+  onOpenDrawer: () => void;
 }) {
   const unread = books.filter((b) => b.status === 'unread');
   return (
@@ -40,9 +42,15 @@ export function Desk({
       <div className="desk-top" />
       <div className="cabinets" aria-hidden>
         {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className={`cabinet-door ${i === 1 || i === 4 ? 'drawer' : ''}`}>
-            <span className="knob" />
-          </div>
+          i === 1 || i === 4 ? (
+            <button key={i} className="cabinet-door drawer" onClick={onOpenDrawer} title="To-read list" aria-label="Open to-read list">
+              <span className="knob" />
+            </button>
+          ) : (
+            <div key={i} className="cabinet-door">
+              <span className="knob" />
+            </div>
+          )
         ))}
       </div>
 
