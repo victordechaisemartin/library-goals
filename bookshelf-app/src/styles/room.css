@@ -453,14 +453,24 @@ body { font-family: var(--serif); background: #15100b; }
   z-index: 3;
 }
 .screen {
+  position: relative;
   height: 116px;
   padding: 9px 11px;
-  border: 6px solid #0c0c0e;
+  border: 6px solid;
+  border-color: #282830 #0a0a0c #0a0a0c #1c1c22; /* lighter top = 3D bezel */
   border-radius: 6px;
   background: linear-gradient(160deg, #1b2537, #0f141d);
   color: #d8e6fb;
   font: 11px/1.25 system-ui, -apple-system, sans-serif;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(130deg, rgba(255,255,255,0.09) 0% 38%, transparent 38%);
+  pointer-events: none;
 }
 .screen-title { font-size: 9px; letter-spacing: 0.18em; color: #8fb0dc; }
 .screen-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 6px 0 5px; text-align: center; }
@@ -469,10 +479,19 @@ body { font-family: var(--serif); background: #15100b; }
 .screen-line { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .screen-line.dim { color: #8fa3bf; }
 .monitor-neck {
-  width: 18px;
-  height: 14px;
+  width: 20px;
+  height: 16px;
   margin: 0 auto;
-  background: linear-gradient(90deg, #b8bcc2, #e6e8eb, #9ea2a8);
+  background: linear-gradient(90deg, #8c9098, #dcdee2 50%, #9ea2a8);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+.monitor-base {
+  width: 62px;
+  height: 7px;
+  margin: 0 auto;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(to bottom, #d2d4d8, #b8babc);
+  box-shadow: 0 2px 3px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.40);
 }
 
 .mat {

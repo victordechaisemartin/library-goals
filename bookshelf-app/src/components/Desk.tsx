@@ -20,6 +20,7 @@ function Monitor({ books }: { books: Book[] }) {
         {last && <div className="screen-line dim">Last: {last.title}</div>}
       </div>
       <div className="monitor-neck" />
+      <div className="monitor-base" />
     </div>
   );
 }
