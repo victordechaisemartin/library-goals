@@ -71,13 +71,16 @@ function Shelf({
   return (
     <div className={`shelf shelf-${shelf.bay}`} style={{ height: shelf.height }}>
       <div className="shelf-row" style={{ height: inner }}>
+        {shelf.decor.filter((d) => d.side === 'left').map((d, i) => (
+          <Decor key={`l${i}`} item={d} innerHeight={inner} />
+        ))}
         {books.map((b) => (
           <BookSpine key={b.id} book={b} innerHeight={inner} onOpen={onOpen} />
         ))}
         {plaque && <span className="plaque">{plaque}</span>}
         <span className="shelf-spacer" />
-        {shelf.decor.map((d, i) => (
-          <Decor key={i} item={d} innerHeight={inner} />
+        {shelf.decor.filter((d) => d.side !== 'left').map((d, i) => (
+          <Decor key={`r${i}`} item={d} innerHeight={inner} />
         ))}
       </div>
       <div className="shelf-board" />
