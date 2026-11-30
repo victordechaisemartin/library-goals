@@ -129,7 +129,7 @@ export function layoutShelves(readBooks: Book[]) {
 }
 
 /** Pile stacks on the desk: positions in stage px (left edge of the stack). */
-export const PILE_SPOTS = [452, 868, 120, 1170];
+export const PILE_SPOTS = [452, 868, 120, 1170, 290];
 export const PILE_MAX_HEIGHT = 200;
 
 export function layoutPiles(unread: Book[]) {

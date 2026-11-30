@@ -67,7 +67,7 @@ export default function App() {
     <>
       <Room>
         <Library readBooks={read} onOpen={setOpenId} />
-        <Desk books={lib.books} onOpen={setOpenId} onAdd={() => setAdding(true)} onOpenDrawer={() => setDrawerOpen(true)} />
+        <Desk books={lib.books} onOpen={setOpenId} onOpenDrawer={() => setDrawerOpen(true)} />
       </Room>
 
       <div className="toolbar">

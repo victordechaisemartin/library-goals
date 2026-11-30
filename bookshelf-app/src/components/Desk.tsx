@@ -28,12 +28,10 @@ function Monitor({ books }: { books: Book[] }) {
 export function Desk({
   books,
   onOpen,
-  onAdd,
   onOpenDrawer,
 }: {
   books: Book[];
   onOpen: (id: string) => void;
-  onAdd: () => void;
   onOpenDrawer: () => void;
 }) {
   const unread = books.filter((b) => b.status === 'unread');
@@ -61,11 +59,6 @@ export function Desk({
       <div className="mouse" aria-hidden />
 
       <BookPiles unread={unread} onOpen={onOpen} />
-
-      <button className="sticky-note" onClick={onAdd}>
-        <span>+ Add a book</span>
-        <small>to my pile</small>
-      </button>
 
       {unread.length === 0 && <div className="empty-desk">Your desk is clear ✓</div>}
     </>
