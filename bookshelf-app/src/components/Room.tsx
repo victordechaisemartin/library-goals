@@ -21,8 +21,6 @@ export function Room({ children }: { children: ReactNode }) {
         <div className="wall" />
         <div className="room-light" aria-hidden />
         <div className="ceiling-light" aria-hidden />
-        <div className="lens-flare f1" aria-hidden />
-        <div className="lens-flare f2" aria-hidden />
         {children}
         <div className="floor" aria-hidden />
         <div className="room-vignette" aria-hidden />

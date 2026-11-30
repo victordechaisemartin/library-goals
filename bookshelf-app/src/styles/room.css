@@ -56,27 +56,30 @@ body { font-family: var(--serif); background: #15100b; }
   inset: 0;
   background: linear-gradient(#efeef3, #e6e3ea 35%, #dcd6d6);
 }
+/* ceiling-to-wall corner shadow */
+.wall::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 48px;
+  background: linear-gradient(rgba(50,38,60,0.20), transparent);
+  pointer-events: none;
+}
 
-/* Big round ceiling light, like the photo */
+/* Round pendant lamp — solid white disk mostly above the stage, warm glow below */
 .ceiling-light {
   position: absolute;
   left: 440px;
-  top: -330px;
+  top: -310px;
   width: 560px;
   height: 560px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 38%, rgba(255, 255, 255, 0.92) 46%, rgba(255, 253, 245, 0.45) 58%, rgba(255, 253, 245, 0) 70%);
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 40%,
+      rgba(255,252,240,0.70) 46%, rgba(255,248,225,0.25) 56%, transparent 65%);
+  box-shadow: 0 18px 55px 8px rgba(255,220,160,0.16);
   pointer-events: none;
 }
-.lens-flare {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 6;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.07) 0 60%, rgba(255, 255, 255, 0.16) 66%, rgba(255, 255, 255, 0) 70%);
-}
-.lens-flare.f1 { left: 1040px; top: 150px; width: 240px; height: 240px; }
-.lens-flare.f2 { left: 180px; top: -60px; width: 200px; height: 200px; opacity: 0.6; }
 
 .floor {
   position: absolute;
