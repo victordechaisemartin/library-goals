@@ -19,7 +19,8 @@ body { font-family: var(--serif); background: #15100b; }
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 30%, #3b2c20, #15100b 75%);
+  /* wall colour at top, floor at bottom — edges bleed seamlessly on any window size */
+  background: linear-gradient(to bottom, #ebe9ef 0%, #dbd5d5 48%, #c0a47d 60%, #8f7454 100%);
 }
 
 /* Warm ceiling-light glow, sits above all room elements, never blocks clicks */
