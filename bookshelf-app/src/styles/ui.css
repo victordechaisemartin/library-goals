@@ -9,16 +9,18 @@
   gap: 8px;
 }
 .tool-btn {
-  padding: 8px 14px;
+  padding: 6px 10px;
   border-radius: 6px;
-  border: 1px solid #8a6a3a;
-  background: linear-gradient(#fff9ec, #f0e2c4);
+  border: 1px solid rgba(140, 100, 50, 0.45);
+  background: rgba(255, 248, 232, 0.52);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   color: #3d2815;
-  font: 600 14px var(--serif);
+  font: 600 13px var(--serif);
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
 }
-.tool-btn:hover { background: #fff; }
+.tool-btn:hover { background: rgba(255, 255, 255, 0.72); }
 .menu-wrap { position: relative; }
 .menu {
   position: absolute;
