@@ -5,9 +5,8 @@ export const STAGE_W = 1440;
 export const STAGE_H = 960;
 
 export type Bay = 'left' | 'center' | 'right';
-export type DecorKind = 'knights' | 'orbs' | 'duck' | 'trophy' | 'vase' | 'frame'
-  | 'antique-books' | 'bottles' | 'plant' | 'medals' | 'bookends'
-  | 'pothos' | 'monstera' | 'snake-plant' | 'string-of-pearls' | 'fern' | 'succulent';
+
+export type DecorItem = { key: string; mirror?: boolean };
 
 export type ShelfDef = {
   id: string;
@@ -16,47 +15,47 @@ export type ShelfDef = {
   width: number;
   /** Shelf height including the board, in stage px. */
   height: number;
-  decor: DecorKind[];
+  decor: DecorItem[];
 };
 
 export const BOARD = 14;
-export const DECOR_WIDTH: Record<DecorKind, number> = {
-  knights: 58,
-  orbs: 74,
-  duck: 40,
-  trophy: 44,
-  vase: 40,
-  frame: 56,
-  'antique-books': 0, // fills remaining space dynamically — excluded from capacity math
-  bottles: 48,
-  plant: 44,
-  medals: 36,
-  bookends: 50,
-  pothos: 54,
-  monstera: 66,
-  'snake-plant': 36,
-  'string-of-pearls': 32,
-  fern: 44,
-  succulent: 26,
+
+/** Width each decor item occupies in the shelf capacity calculation (stage px). */
+export const DECOR_WIDTH: Record<string, number> = {
+  'baseball-glove': 56,
+  'cactus':         70,
+  'cognac':         48,
+  'golden-pothos':  72,
+  'golden-retriever': 56,
+  'penguin':        52,
+  'peperomia':      68,
+  'pirate-hat':     56,
+  'trophy':         52,
 };
 
 const CENTER_W = 536;
 const SIDE_W = 316;
 
+/*
+ * Placement plan (each object once, each plant ≤2×):
+ *   golden-pothos: c0 + desk   cactus: l3 + r2(mirror)   peperomia: r0 + r3(mirror)
+ *   baseball-glove: l2   cognac: l4   golden-retriever: r1
+ *   penguin: l1   pirate-hat: c1   trophy: c2
+ */
 export const SHELVES: ShelfDef[] = [
-  { id: 'c0', bay: 'center', width: CENTER_W, height: 112, decor: ['antique-books', 'pothos', 'knights'] },
-  { id: 'c1', bay: 'center', width: CENTER_W, height: 112, decor: ['medals'] },
-  { id: 'c2', bay: 'center', width: CENTER_W, height: 112, decor: ['plant', 'succulent'] },
-  { id: 'l0', bay: 'left', width: SIDE_W, height: 108, decor: ['pothos', 'frame', 'bookends'] },
-  { id: 'l1', bay: 'left', width: SIDE_W, height: 108, decor: ['orbs', 'snake-plant'] },
-  { id: 'l2', bay: 'left', width: SIDE_W, height: 108, decor: ['duck', 'succulent'] },
-  { id: 'l3', bay: 'left', width: SIDE_W, height: 108, decor: ['medals', 'fern'] },
-  { id: 'l4', bay: 'left', width: SIDE_W, height: 108, decor: ['bottles', 'monstera'] },
-  { id: 'r0', bay: 'right', width: SIDE_W, height: 108, decor: ['pothos', 'vase', 'bottles'] },
-  { id: 'r1', bay: 'right', width: SIDE_W, height: 108, decor: ['trophy', 'snake-plant'] },
-  { id: 'r2', bay: 'right', width: SIDE_W, height: 108, decor: ['bookends', 'fern'] },
-  { id: 'r3', bay: 'right', width: SIDE_W, height: 108, decor: ['frame', 'string-of-pearls'] },
-  { id: 'r4', bay: 'right', width: SIDE_W, height: 108, decor: ['plant', 'medals'] },
+  { id: 'c0', bay: 'center', width: CENTER_W, height: 112, decor: [{ key: 'golden-pothos' }] },
+  { id: 'c1', bay: 'center', width: CENTER_W, height: 112, decor: [{ key: 'pirate-hat' }] },
+  { id: 'c2', bay: 'center', width: CENTER_W, height: 112, decor: [{ key: 'trophy' }] },
+  { id: 'l0', bay: 'left',   width: SIDE_W,  height: 108, decor: [] },
+  { id: 'l1', bay: 'left',   width: SIDE_W,  height: 108, decor: [{ key: 'penguin' }] },
+  { id: 'l2', bay: 'left',   width: SIDE_W,  height: 108, decor: [{ key: 'baseball-glove' }] },
+  { id: 'l3', bay: 'left',   width: SIDE_W,  height: 108, decor: [{ key: 'cactus' }] },
+  { id: 'l4', bay: 'left',   width: SIDE_W,  height: 108, decor: [{ key: 'cognac' }] },
+  { id: 'r0', bay: 'right',  width: SIDE_W,  height: 108, decor: [{ key: 'peperomia' }] },
+  { id: 'r1', bay: 'right',  width: SIDE_W,  height: 108, decor: [{ key: 'golden-retriever' }] },
+  { id: 'r2', bay: 'right',  width: SIDE_W,  height: 108, decor: [{ key: 'cactus', mirror: true }] },
+  { id: 'r3', bay: 'right',  width: SIDE_W,  height: 108, decor: [{ key: 'peperomia', mirror: true }] },
+  { id: 'r4', bay: 'right',  width: SIDE_W,  height: 108, decor: [] },
 ];
 
 /** Stable pseudo-random number in [0, 1) from a string — so each book keeps its look. */
@@ -109,14 +108,12 @@ const GAP = 1;
 export function layoutShelves(readBooks: Book[]) {
   const sorted = [...readBooks].sort((a, b) => (a.shelvedAt ?? 0) - (b.shelvedAt ?? 0));
   const byShelf: Record<string, Book[]> = Object.fromEntries(SHELVES.map((s) => [s.id, []]));
-  const usedByShelf: Record<string, number> = Object.fromEntries(SHELVES.map((s) => [s.id, 0]));
   let shelfIdx = 0;
   let used = 0;
   let overflow = 0;
 
-  // antique-books (width 0) are excluded from capacity calculation — they fill remaining space
   const capacity = (s: ShelfDef) =>
-    s.width - s.decor.filter((d) => DECOR_WIDTH[d] > 0).reduce((sum, d) => sum + DECOR_WIDTH[d] + 6, 0);
+    s.width - s.decor.reduce((sum, d) => sum + (DECOR_WIDTH[d.key] ?? 0) + 6, 0);
 
   for (const book of sorted) {
     const w = thickness(book.pages) + GAP;
@@ -130,13 +127,12 @@ export function layoutShelves(readBooks: Book[]) {
     }
     byShelf[SHELVES[shelfIdx].id].push(book);
     used += w;
-    usedByShelf[SHELVES[shelfIdx].id] = used;
   }
-  return { byShelf, usedByShelf, overflow };
+  return { byShelf, overflow };
 }
 
 /** Pile stacks on the desk: positions in stage px (left edge of the stack). */
-export const PILE_SPOTS = [452, 868, 120, 1170, 290];
+export const PILE_SPOTS = [120, 290, 900, 1070];
 export const PILE_MAX_HEIGHT = 200;
 
 export function layoutPiles(unread: Book[]) {

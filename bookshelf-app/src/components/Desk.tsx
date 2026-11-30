@@ -1,5 +1,6 @@
 import type { Book } from '../types';
 import { BookPiles } from './BookPile';
+import { getDecorUrl } from './Library';
 
 function Monitor({ books }: { books: Book[] }) {
   const read = books.filter((b) => b.status === 'read');
@@ -7,6 +8,7 @@ function Monitor({ books }: { books: Book[] }) {
   const thisYear = read.filter((b) => b.readAt?.startsWith(String(year))).length;
   const last = [...read].sort((a, b) => (b.shelvedAt ?? 0) - (a.shelvedAt ?? 0))[0];
   const pages = read.reduce((s, b) => s + (b.pages ?? 0), 0);
+  const reading = books.find((b) => b.currentlyReading);
   return (
     <div className="monitor" aria-label="Reading stats">
       <div className="screen">
@@ -17,6 +19,7 @@ function Monitor({ books }: { books: Book[] }) {
           <div><b>{thisYear}</b><span>in {year}</span></div>
         </div>
         <div className="screen-line">{pages.toLocaleString('en-GB')} pages turned</div>
+        {reading && <div className="screen-line reading">📖 {reading.title}</div>}
         {last && <div className="screen-line dim">Last: {last.title}</div>}
       </div>
       <div className="monitor-neck" />
@@ -35,6 +38,7 @@ export function Desk({
   onOpenDrawer: () => void;
 }) {
   const unread = books.filter((b) => b.status === 'unread');
+  const deskPlantUrl = getDecorUrl('golden-pothos');
   return (
     <>
       <div className="desk-top" />
@@ -60,23 +64,24 @@ export function Desk({
 
       <BookPiles unread={unread} onOpen={onOpen} onOpenAll={onOpenDrawer} />
 
-      {/* Small succulent on the desk, to the left of the monitor */}
-      <svg width={28} height={34} viewBox="0 0 28 34" fill="none" aria-hidden
-           style={{ position: 'absolute', left: 572, top: 618, zIndex: 4, pointerEvents: 'none' }}>
-        <path d="M 4 30 L 6 24 L 22 24 L 24 30 Z" fill="#b5604a"/>
-        <rect x={4} y={30} width={20} height={3} rx={1} fill="#954e3c"/>
-        <rect x={4} y={22} width={20} height={3} rx={1} fill="#c47050"/>
-        <ellipse cx={14} cy={24} rx={9} ry={1.8} fill="#3d2510"/>
-        {[0, 60, 120, 180, 240, 300].map((angle, i) => {
-          const rad = (angle * Math.PI) / 180;
-          const cx = 14 + Math.cos(rad) * 4;
-          const cy = 14 + Math.sin(rad) * 3.5;
-          return <ellipse key={i} cx={cx} cy={cy} rx={3} ry={5}
-                          fill={i % 2 === 0 ? '#6aaa48' : '#5a9440'}
-                          transform={`rotate(${angle + 90} ${cx} ${cy})`}/>;
-        })}
-        <circle cx={14} cy={14} r={3} fill="#8aca60"/>
-      </svg>
+      {deskPlantUrl && (
+        <img
+          src={deskPlantUrl}
+          alt=""
+          width={48}
+          height={48}
+          aria-hidden
+          style={{
+            position: 'absolute',
+            left: 462,
+            top: 614,
+            zIndex: 4,
+            pointerEvents: 'none',
+            filter: 'drop-shadow(0 3px 6px rgba(0,0,0,0.3))',
+            transform: 'scaleX(-1)',
+          }}
+        />
+      )}
 
       {unread.length === 0 && <div className="empty-desk">Your desk is clear ✓</div>}
     </>

@@ -186,23 +186,6 @@ body { font-family: var(--serif); background: #15100b; }
 /* The center bay curves, like the photo */
 .shelf-center .shelf-board { border-radius: 0 0 50% 50% / 0 0 9px 9px; }
 
-/* ───────── Antique leather volumes (non-interactive shelf filler) ───────── */
-
-.antique-spine {
-  flex: none;
-  position: relative;
-  border-radius: 2px 2px 1px 1px;
-  overflow: hidden;
-  background-image:
-    repeating-linear-gradient(to bottom,
-      transparent 0, transparent 11px,
-      rgba(0,0,0,0.11) 11px, rgba(255,255,255,0.07) 12px,
-      transparent 12px, transparent 13px),
-    linear-gradient(180deg, rgba(212,169,64,0.52) 0 5px, transparent 5px calc(100% - 5px), rgba(212,169,64,0.52) calc(100% - 5px)),
-    linear-gradient(90deg, rgba(0,0,0,0.30), rgba(255,255,255,0.07) 30%, transparent 65%, rgba(0,0,0,0.33));
-  box-shadow: 1px 0 1px rgba(0,0,0,0.20);
-}
-
 /* ───────── Books standing on the shelves ───────── */
 
 .spine {
@@ -315,21 +298,6 @@ body { font-family: var(--serif); background: #15100b; }
   justify-content: center;
   height: 100%;
   line-height: 1;
-}
-.decor-knights { width: 58px; color: #c3c6cb; font-size: 34px; letter-spacing: -8px; text-shadow: 0 1px 0 #6d7075, 0 0 1px #555; }
-.decor-orbs { width: 74px; gap: 4px; }
-.orb { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 3px 4px rgba(0, 0, 0, 0.3); }
-.orb.teal { background: radial-gradient(circle at 35% 30%, #c4f1f2, #1d7f86 45%, #0d4048 80%); }
-.orb.green { background: radial-gradient(circle at 35% 30%, #cdf2c4, #2f8a3f 45%, #134a1d 82%); }
-.decor-emoji { width: 40px; font-size: 32px; }
-.decor-frame { width: 56px; }
-.decor-frame span {
-  display: block;
-  width: 48px;
-  height: 60px;
-  border: 5px solid #3a2a1c;
-  background: linear-gradient(#9cc3e3 0 45%, #e3c49b 45%);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
 }
 
 /* ───────── Photo collage behind the desk ───────── */
