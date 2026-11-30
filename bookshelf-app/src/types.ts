@@ -21,6 +21,14 @@ export type Book = {
   learnings?: string[];
   /** Visual binding style. If absent, derived from the book id. */
   bookStyle?: 'leather' | 'cloth' | 'paperback';
+  notionId?: string;
+  category?: string;
+  language?: 'FR' | 'EN';
+  summary?: string;
+  /** ISO date (YYYY-MM-DD) the book was started. */
+  startedAt?: string;
+  currentlyReading?: boolean;
+  onDesk?: boolean;
 };
 
 export type ReadDetails = {
