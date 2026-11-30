@@ -382,6 +382,8 @@ body { font-family: var(--serif); background: #15100b; }
   top: 642px;
   height: 118px;
   z-index: 2;
+  /* angled ends match the ~24° rotateY of the side bays (tan24° × 118 ≈ 52px) */
+  clip-path: polygon(52px 0, calc(100% - 52px) 0, 100% 100%, 0 100%);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='150'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65,.022' numOctaves='4' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='150' filter='url(%23g)' opacity='.08'/%3E%3C/svg%3E") left top / 300px 150px,
     linear-gradient(rgba(255,249,218,0.50) 0 3px, rgba(0,0,0,0.05) 3px 6px, #c49b68 6px 8%, #e6c999 12%, #edd4a7 60%, #e2c290);
