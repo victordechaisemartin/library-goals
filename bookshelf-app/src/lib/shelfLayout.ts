@@ -5,7 +5,8 @@ export const STAGE_W = 1440;
 export const STAGE_H = 960;
 
 export type Bay = 'left' | 'center' | 'right';
-export type DecorKind = 'knights' | 'orbs' | 'duck' | 'trophy' | 'vase' | 'frame';
+export type DecorKind = 'knights' | 'orbs' | 'duck' | 'trophy' | 'vase' | 'frame'
+  | 'antique-books' | 'bottles' | 'plant' | 'medals' | 'bookends';
 
 export type ShelfDef = {
   id: string;
@@ -25,25 +26,30 @@ export const DECOR_WIDTH: Record<DecorKind, number> = {
   trophy: 44,
   vase: 40,
   frame: 56,
+  'antique-books': 0, // fills remaining space dynamically — excluded from capacity math
+  bottles: 48,
+  plant: 44,
+  medals: 36,
+  bookends: 50,
 };
 
 const CENTER_W = 536;
 const SIDE_W = 316;
 
 export const SHELVES: ShelfDef[] = [
-  { id: 'c0', bay: 'center', width: CENTER_W, height: 112, decor: ['knights'] },
-  { id: 'c1', bay: 'center', width: CENTER_W, height: 112, decor: ['knights'] },
-  { id: 'c2', bay: 'center', width: CENTER_W, height: 112, decor: [] },
-  { id: 'l0', bay: 'left', width: SIDE_W, height: 108, decor: ['frame'] },
+  { id: 'c0', bay: 'center', width: CENTER_W, height: 112, decor: ['antique-books', 'knights'] },
+  { id: 'c1', bay: 'center', width: CENTER_W, height: 112, decor: ['medals'] },
+  { id: 'c2', bay: 'center', width: CENTER_W, height: 112, decor: ['plant'] },
+  { id: 'l0', bay: 'left', width: SIDE_W, height: 108, decor: ['frame', 'bookends'] },
   { id: 'l1', bay: 'left', width: SIDE_W, height: 108, decor: ['orbs'] },
   { id: 'l2', bay: 'left', width: SIDE_W, height: 108, decor: ['duck'] },
-  { id: 'l3', bay: 'left', width: SIDE_W, height: 108, decor: [] },
-  { id: 'l4', bay: 'left', width: SIDE_W, height: 108, decor: [] },
-  { id: 'r0', bay: 'right', width: SIDE_W, height: 108, decor: ['vase'] },
+  { id: 'l3', bay: 'left', width: SIDE_W, height: 108, decor: ['medals'] },
+  { id: 'l4', bay: 'left', width: SIDE_W, height: 108, decor: ['bottles'] },
+  { id: 'r0', bay: 'right', width: SIDE_W, height: 108, decor: ['vase', 'bottles'] },
   { id: 'r1', bay: 'right', width: SIDE_W, height: 108, decor: ['trophy'] },
-  { id: 'r2', bay: 'right', width: SIDE_W, height: 108, decor: [] },
+  { id: 'r2', bay: 'right', width: SIDE_W, height: 108, decor: ['bookends'] },
   { id: 'r3', bay: 'right', width: SIDE_W, height: 108, decor: ['frame'] },
-  { id: 'r4', bay: 'right', width: SIDE_W, height: 108, decor: [] },
+  { id: 'r4', bay: 'right', width: SIDE_W, height: 108, decor: ['plant', 'medals'] },
 ];
 
 /** Stable pseudo-random number in [0, 1) from a string — so each book keeps its look. */
@@ -89,12 +95,14 @@ const GAP = 1;
 export function layoutShelves(readBooks: Book[]) {
   const sorted = [...readBooks].sort((a, b) => (a.shelvedAt ?? 0) - (b.shelvedAt ?? 0));
   const byShelf: Record<string, Book[]> = Object.fromEntries(SHELVES.map((s) => [s.id, []]));
+  const usedByShelf: Record<string, number> = Object.fromEntries(SHELVES.map((s) => [s.id, 0]));
   let shelfIdx = 0;
   let used = 0;
   let overflow = 0;
 
+  // antique-books (width 0) are excluded from capacity calculation — they fill remaining space
   const capacity = (s: ShelfDef) =>
-    s.width - s.decor.reduce((sum, d) => sum + DECOR_WIDTH[d] + 6, 0);
+    s.width - s.decor.filter((d) => DECOR_WIDTH[d] > 0).reduce((sum, d) => sum + DECOR_WIDTH[d] + 6, 0);
 
   for (const book of sorted) {
     const w = thickness(book.pages) + GAP;
@@ -108,8 +116,9 @@ export function layoutShelves(readBooks: Book[]) {
     }
     byShelf[SHELVES[shelfIdx].id].push(book);
     used += w;
+    usedByShelf[SHELVES[shelfIdx].id] = used;
   }
-  return { byShelf, overflow };
+  return { byShelf, usedByShelf, overflow };
 }
 
 /** Pile stacks on the desk: positions in stage px (left edge of the stack). */
