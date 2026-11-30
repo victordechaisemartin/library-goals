@@ -60,6 +60,24 @@ export function Desk({
 
       <BookPiles unread={unread} onOpen={onOpen} onOpenAll={onOpenDrawer} />
 
+      {/* Small succulent on the desk, to the left of the monitor */}
+      <svg width={28} height={34} viewBox="0 0 28 34" fill="none" aria-hidden
+           style={{ position: 'absolute', left: 572, top: 618, zIndex: 4, pointerEvents: 'none' }}>
+        <path d="M 4 30 L 6 24 L 22 24 L 24 30 Z" fill="#b5604a"/>
+        <rect x={4} y={30} width={20} height={3} rx={1} fill="#954e3c"/>
+        <rect x={4} y={22} width={20} height={3} rx={1} fill="#c47050"/>
+        <ellipse cx={14} cy={24} rx={9} ry={1.8} fill="#3d2510"/>
+        {[0, 60, 120, 180, 240, 300].map((angle, i) => {
+          const rad = (angle * Math.PI) / 180;
+          const cx = 14 + Math.cos(rad) * 4;
+          const cy = 14 + Math.sin(rad) * 3.5;
+          return <ellipse key={i} cx={cx} cy={cy} rx={3} ry={5}
+                          fill={i % 2 === 0 ? '#6aaa48' : '#5a9440'}
+                          transform={`rotate(${angle + 90} ${cx} ${cy})`}/>;
+        })}
+        <circle cx={14} cy={14} r={3} fill="#8aca60"/>
+      </svg>
+
       {unread.length === 0 && <div className="empty-desk">Your desk is clear ✓</div>}
     </>
   );

@@ -602,6 +602,22 @@ body { font-family: var(--serif); background: #15100b; }
 
 .flight { will-change: transform; }
 
+/* ───────── Plant sway animations ───────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes plant-sway {
+    0%, 100% { transform: rotate(0deg); }
+    38%      { transform: rotate(2.5deg); }
+    72%      { transform: rotate(-2deg); }
+  }
+  .plant-sway-1 { transform-origin: bottom center; animation: plant-sway 7s   -0.0s  infinite ease-in-out; }
+  .plant-sway-2 { transform-origin: bottom center; animation: plant-sway 9.5s -2.3s  infinite ease-in-out; }
+  .plant-sway-3 { transform-origin: bottom center; animation: plant-sway 6.5s -4.7s  infinite ease-in-out; }
+  .plant-sway-4 { transform-origin: bottom center; animation: plant-sway 8s   -1.5s  infinite ease-in-out; }
+  .plant-sway-5 { transform-origin: bottom center; animation: plant-sway 10s  -6.2s  infinite ease-in-out; }
+  .plant-sway-6 { transform-origin: bottom center; animation: plant-sway 7.5s -3.8s  infinite ease-in-out; }
+}
+
 /* ───────── Dust particles ───────── */
 
 .dust { position: absolute; inset: 0; pointer-events: none; z-index: 6; }

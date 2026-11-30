@@ -6,7 +6,8 @@ export const STAGE_H = 960;
 
 export type Bay = 'left' | 'center' | 'right';
 export type DecorKind = 'knights' | 'orbs' | 'duck' | 'trophy' | 'vase' | 'frame'
-  | 'antique-books' | 'bottles' | 'plant' | 'medals' | 'bookends';
+  | 'antique-books' | 'bottles' | 'plant' | 'medals' | 'bookends'
+  | 'pothos' | 'monstera' | 'snake-plant' | 'string-of-pearls' | 'fern' | 'succulent';
 
 export type ShelfDef = {
   id: string;
@@ -31,24 +32,30 @@ export const DECOR_WIDTH: Record<DecorKind, number> = {
   plant: 44,
   medals: 36,
   bookends: 50,
+  pothos: 54,
+  monstera: 66,
+  'snake-plant': 36,
+  'string-of-pearls': 32,
+  fern: 44,
+  succulent: 26,
 };
 
 const CENTER_W = 536;
 const SIDE_W = 316;
 
 export const SHELVES: ShelfDef[] = [
-  { id: 'c0', bay: 'center', width: CENTER_W, height: 112, decor: ['antique-books', 'knights'] },
+  { id: 'c0', bay: 'center', width: CENTER_W, height: 112, decor: ['antique-books', 'pothos', 'knights'] },
   { id: 'c1', bay: 'center', width: CENTER_W, height: 112, decor: ['medals'] },
-  { id: 'c2', bay: 'center', width: CENTER_W, height: 112, decor: ['plant'] },
-  { id: 'l0', bay: 'left', width: SIDE_W, height: 108, decor: ['frame', 'bookends'] },
-  { id: 'l1', bay: 'left', width: SIDE_W, height: 108, decor: ['orbs'] },
-  { id: 'l2', bay: 'left', width: SIDE_W, height: 108, decor: ['duck'] },
-  { id: 'l3', bay: 'left', width: SIDE_W, height: 108, decor: ['medals'] },
-  { id: 'l4', bay: 'left', width: SIDE_W, height: 108, decor: ['bottles'] },
-  { id: 'r0', bay: 'right', width: SIDE_W, height: 108, decor: ['vase', 'bottles'] },
-  { id: 'r1', bay: 'right', width: SIDE_W, height: 108, decor: ['trophy'] },
-  { id: 'r2', bay: 'right', width: SIDE_W, height: 108, decor: ['bookends'] },
-  { id: 'r3', bay: 'right', width: SIDE_W, height: 108, decor: ['frame'] },
+  { id: 'c2', bay: 'center', width: CENTER_W, height: 112, decor: ['plant', 'succulent'] },
+  { id: 'l0', bay: 'left', width: SIDE_W, height: 108, decor: ['pothos', 'frame', 'bookends'] },
+  { id: 'l1', bay: 'left', width: SIDE_W, height: 108, decor: ['orbs', 'snake-plant'] },
+  { id: 'l2', bay: 'left', width: SIDE_W, height: 108, decor: ['duck', 'succulent'] },
+  { id: 'l3', bay: 'left', width: SIDE_W, height: 108, decor: ['medals', 'fern'] },
+  { id: 'l4', bay: 'left', width: SIDE_W, height: 108, decor: ['bottles', 'monstera'] },
+  { id: 'r0', bay: 'right', width: SIDE_W, height: 108, decor: ['pothos', 'vase', 'bottles'] },
+  { id: 'r1', bay: 'right', width: SIDE_W, height: 108, decor: ['trophy', 'snake-plant'] },
+  { id: 'r2', bay: 'right', width: SIDE_W, height: 108, decor: ['bookends', 'fern'] },
+  { id: 'r3', bay: 'right', width: SIDE_W, height: 108, decor: ['frame', 'string-of-pearls'] },
   { id: 'r4', bay: 'right', width: SIDE_W, height: 108, decor: ['plant', 'medals'] },
 ];
 
