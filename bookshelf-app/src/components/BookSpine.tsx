@@ -16,8 +16,18 @@ export function BookSpine({
   const style = deriveStyle(book);
   const ink = spineInk(book.color);
 
+  // Thin spines show only the last word; medium spines shrink to fit single-line;
+  // thick spines allow wrapping.
+  const canWrap = w >= 28;
+  const displayTitle = w < 20 ? (book.title.split(' ').pop() ?? book.title) : book.title;
+  const availH = h - 34;
+  const baseFs = w < 18 ? 8 : w < 26 ? 9.5 : 11;
+  const fittedFs = availH / Math.max(displayTitle.length, 1);
+  const fontSize = canWrap ? baseFs : Math.max(7, Math.min(baseFs, fittedFs));
+
   const titleStyle = {
-    fontSize: w < 18 ? 8 : w < 26 ? 9.5 : 11,
+    fontSize,
+    whiteSpace: canWrap ? ('normal' as const) : ('nowrap' as const),
     fontFamily: style === 'paperback' ? 'system-ui, -apple-system, sans-serif' : undefined,
     fontVariantCaps: style === 'cloth' ? ('small-caps' as const) : undefined,
   };
@@ -32,7 +42,7 @@ export function BookSpine({
       onClick={() => onOpen(book.id)}
     >
       <span className="spine-band top" />
-      <span className="spine-title" style={titleStyle}>{book.title}</span>
+      <span className="spine-title" style={titleStyle}>{displayTitle}</span>
       <span className="spine-band bottom" />
       {style === 'paperback' && w >= 16 && <span className="spine-publisher">◆</span>}
     </button>

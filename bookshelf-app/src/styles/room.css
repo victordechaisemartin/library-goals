@@ -234,10 +234,9 @@ body { font-family: var(--serif); background: #15100b; }
   font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1;
-  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
   max-height: calc(100% - 34px);
+  word-break: break-word;
 }
 .spine-band {
   position: absolute;
