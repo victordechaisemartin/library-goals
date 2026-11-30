@@ -117,7 +117,6 @@ export function BookModal({
   return (
     <Modal onClose={onClose} accent={book.color}>
       <header className="card-head">
-        <div className="card-kicker">{isRead ? 'In my library' : 'On my desk · to read'}</div>
         <h2>{book.title}</h2>
         <div className="card-author">{book.author}</div>
         <div className="card-meta">

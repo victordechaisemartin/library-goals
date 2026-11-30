@@ -13,7 +13,6 @@ export function AddBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (
   return (
     <Modal onClose={onClose} accent={book.color}>
       <header className="card-head">
-        <div className="card-kicker">New book for the pile</div>
         <h2>{book.title || 'Add a book'}</h2>
       </header>
       <form
