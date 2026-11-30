@@ -7,7 +7,7 @@ import { BookModal } from './components/BookModal';
 import { AddBookModal } from './components/AddBookModal';
 import { flyBook } from './lib/flight';
 import { mapNotionBooks, normalizeForCompare } from './data/notion-import';
-import { ToReadDrawer } from './components/ToReadDrawer';
+import { AllBooksPanel } from './components/ToReadDrawer';
 
 type PendingFlight = { id: string; from: DOMRect; to: 'shelf' | 'pile' } | null;
 
@@ -21,6 +21,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [focusSearch, setFocusSearch] = useState(false);
   const pending = useRef<PendingFlight>(null);
 
   useEffect(() => {
@@ -28,6 +29,18 @@ export default function App() {
     const id = setTimeout(() => setToast(null), 3500);
     return () => clearTimeout(id);
   }, [toast]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === '/' && !drawerOpen && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) {
+        e.preventDefault();
+        setFocusSearch(true);
+        setDrawerOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [drawerOpen]);
 
   // After the books re-render, fly the moved book from its old spot to its new one.
   useLayoutEffect(() => {
@@ -72,6 +85,7 @@ export default function App() {
 
       <div className="toolbar">
         <button className="tool-btn" onClick={() => setAdding(true)}>+ Add a book</button>
+        <button className="tool-btn" onClick={() => { setFocusSearch(false); setDrawerOpen(true); }}>📚 All books</button>
         <div className="menu-wrap">
           <button className="tool-btn" aria-label="Menu" onClick={() => setMenuOpen((o) => !o)}>⋯</button>
           {menuOpen && (
@@ -127,10 +141,12 @@ export default function App() {
       )}
 
       {drawerOpen && (
-        <ToReadDrawer
-          books={lib.books.filter((b) => b.status === 'unread')}
+        <AllBooksPanel
+          books={lib.books}
           onOpen={setOpenId}
-          onClose={() => setDrawerOpen(false)}
+          onClose={() => { setDrawerOpen(false); setFocusSearch(false); }}
+          onToggleOnDesk={(id) => lib.toggleOnDesk(id)}
+          focusSearch={focusSearch}
         />
       )}
 

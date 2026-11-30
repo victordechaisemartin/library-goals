@@ -3,7 +3,7 @@ import type { Book } from '../types';
 import { PILE_SPOTS, deriveStyle, hash01, layoutPiles, spineInk, thickness } from '../lib/shelfLayout';
 
 /** Unread books stacked on the desk, newest on top. */
-export function BookPiles({ unread, onOpen }: { unread: Book[]; onOpen: (id: string) => void }) {
+export function BookPiles({ unread, onOpen, onOpenAll }: { unread: Book[]; onOpen: (id: string) => void; onOpenAll?: () => void }) {
   const { stacks, hidden } = layoutPiles(unread);
   return (
     <>
@@ -44,7 +44,9 @@ export function BookPiles({ unread, onOpen }: { unread: Book[]; onOpen: (id: str
           </div>
         ),
       )}
-      {hidden > 0 && <div className="pile-more">+{hidden} more to read</div>}
+      {hidden > 0 && (
+        <button className="pile-more" onClick={onOpenAll}>+{hidden} more to read</button>
+      )}
     </>
   );
 }

@@ -58,7 +58,7 @@ export function Desk({
       <div className="keyboard" aria-hidden />
       <div className="mouse" aria-hidden />
 
-      <BookPiles unread={unread} onOpen={onOpen} />
+      <BookPiles unread={unread} onOpen={onOpen} onOpenAll={onOpenDrawer} />
 
       {unread.length === 0 && <div className="empty-desk">Your desk is clear ✓</div>}
     </>

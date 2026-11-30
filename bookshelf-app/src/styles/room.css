@@ -578,16 +578,27 @@ body { font-family: var(--serif); background: #15100b; }
 }
 .pile-author { font-size: 0.78em; opacity: 0.8; font-style: italic; }
 
-.pile-more,
+.pile-more {
+  position: absolute;
+  left: 1052px;
+  top: 714px;
+  z-index: 5;
+  font: 17px var(--hand);
+  color: #4a3420;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.pile-more:hover { color: #2b1d10; text-decoration: underline; text-decoration-style: dotted; }
 .empty-desk {
   position: absolute;
-  left: 452px;
-  top: 708px;
+  left: 930px;
+  top: 676px;
   z-index: 5;
   font: 17px var(--hand);
   color: #4a3420;
 }
-.empty-desk { left: 930px; top: 676px; }
 
 .flight { will-change: transform; }
 

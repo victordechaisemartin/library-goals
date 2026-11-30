@@ -233,81 +233,119 @@
 }
 @keyframes toast-in { from { opacity: 0; transform: translateX(-50%) translateY(8px); } }
 
-/* To-read drawer */
-.drawer-backdrop {
+/* All-books panel (right-sliding) */
+.panel-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.45);
   z-index: 1500;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-end;
 }
-.drawer {
+.panel {
   background: #faf6ef;
-  border-radius: 10px 10px 0 0;
-  width: min(600px, 100%);
-  max-height: 80vh;
+  width: min(420px, 100%);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 -4px 24px rgba(0,0,0,0.3);
-  animation: drawer-up 0.2s ease;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.3);
+  animation: panel-in 0.22s ease;
 }
-@keyframes drawer-up { from { transform: translateY(60px); opacity: 0; } }
-.drawer-head {
+@keyframes panel-in { from { transform: translateX(100%); } }
+.panel-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px 12px;
+  padding-right: 8px;
   border-bottom: 1px solid #e0d4c0;
+  flex-shrink: 0;
 }
-.drawer-title { font: 600 16px var(--serif); color: #3a2410; }
-.drawer-count { font-weight: 400; opacity: 0.6; }
-.drawer-close {
+.panel-tabs { display: flex; flex: 1; }
+.panel-tab {
+  flex: 1;
+  padding: 14px 16px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  font: 600 14px var(--serif);
+  color: #7a5a3a;
+  cursor: pointer;
+}
+.panel-tab.on { color: #3a2410; border-bottom-color: #7a4a26; }
+.panel-tab:hover { background: #f3ece0; }
+.panel-count { font-weight: 400; opacity: 0.65; }
+.panel-close {
   background: none; border: none; font-size: 22px; color: #7a5a3a;
-  cursor: pointer; line-height: 1; padding: 2px 4px;
+  cursor: pointer; line-height: 1; padding: 2px 6px;
 }
-.drawer-filters {
+.panel-filters {
   display: flex;
+  flex-direction: column;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 10px 16px;
   border-bottom: 1px solid #e0d4c0;
-  flex-wrap: wrap;
+  flex-shrink: 0;
 }
-.drawer-search, .drawer-select {
-  padding: 6px 10px;
+.panel-search {
+  width: 100%;
+  padding: 7px 10px;
   border: 1px solid #c4a870;
   border-radius: 4px;
   font: 13px var(--serif);
   background: #fff;
   color: #3a2410;
 }
-.drawer-search { flex: 1; min-width: 140px; }
-.drawer-list {
+.panel-filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.panel-select {
+  flex: 1;
+  min-width: 100px;
+  padding: 6px 8px;
+  border: 1px solid #c4a870;
+  border-radius: 4px;
+  font: 13px var(--serif);
+  background: #fff;
+  color: #3a2410;
+}
+.panel-list {
   list-style: none;
   margin: 0; padding: 0;
   overflow-y: auto;
   flex: 1;
 }
-.drawer-item {
+.panel-item {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid #ede5d4;
+}
+.panel-item-strip { width: 4px; flex-shrink: 0; }
+.panel-item-body {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 2px;
-  width: 100%;
-  padding: 10px 20px;
+  padding: 9px 12px;
   border: none;
-  border-left: 4px solid;
-  border-bottom: 1px solid #ede5d4;
   background: none;
   text-align: left;
   cursor: pointer;
   font-family: var(--serif);
+  min-width: 0;
 }
-.drawer-item:hover { background: #f3ece0; }
-.drawer-item-title { font-weight: 600; font-size: 14px; color: #2b1d10; }
-.drawer-item-meta { font-size: 12px; color: #7a5a3a; display: flex; gap: 8px; }
-.drawer-empty { padding: 24px 20px; color: #9a7a5a; font: italic 14px var(--serif); }
+.panel-item:hover .panel-item-body,
+.panel-item:hover .panel-pin { background: #f3ece0; }
+.panel-item-title { font-weight: 600; font-size: 14px; color: #2b1d10; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.panel-item-meta { font-size: 12px; color: #7a5a3a; display: flex; gap: 8px; }
+.panel-pin {
+  padding: 0 12px;
+  border: none;
+  background: none;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.35;
+  flex-shrink: 0;
+}
+.panel-pin:hover, .panel-pin.on { opacity: 1; }
+.panel-empty { padding: 24px 20px; color: #9a7a5a; font: italic 14px var(--serif); }
 
 /* Card labels (category + language) */
 .card-labels { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
