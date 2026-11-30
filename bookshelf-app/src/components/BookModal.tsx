@@ -140,11 +140,20 @@ export function BookModal({
   return (
     <Modal onClose={onClose} accent={book.color}>
       <header className="card-head">
+        {(book.category || book.language) && (
+          <div className="card-labels">
+            {book.category && <span className="card-label">{book.category}</span>}
+            {book.language && <span className="card-label card-label-lang">{book.language}</span>}
+          </div>
+        )}
         <h2>{book.title}</h2>
         <div className="card-author">{book.author}</div>
         <div className="card-meta">
           {book.pages ? <span>{book.pages} pages</span> : null}
           <span>Added {fmt(book.addedAt)}</span>
+          {book.notionId && (
+            <a className="card-notion-link" href={`https://www.notion.so/${book.notionId}`} target="_blank" rel="noopener noreferrer">Open in Notion</a>
+          )}
         </div>
       </header>
 
@@ -153,9 +162,12 @@ export function BookModal({
           {isRead ? (
             <section className="card-body">
               <div className="read-on">
-                <span>Read on</span> <strong>{fmt(book.readAt)}</strong>
+                {book.startedAt && <><span>Started</span> <strong>{fmt(book.startedAt)}</strong></>}
+                {book.startedAt && book.readAt && <span className="muted">·</span>}
+                {book.readAt && <><span>Finished</span> <strong>{fmt(book.readAt)}</strong></>}
                 {book.rating ? <Stars value={book.rating} /> : null}
               </div>
+              {book.summary && <p className="book-summary">{book.summary}</p>}
               <h3>Quick review</h3>
               <p className="review">{book.review || <em className="muted">No review yet.</em>}</p>
               <h3>What I learned</h3>
@@ -167,7 +179,14 @@ export function BookModal({
             </section>
           ) : (
             <section className="card-body">
-              <p className="muted">Waiting on the pile. When you finish it, mark it as read and it will move to your library.</p>
+              {book.startedAt && (
+                <div className="read-on"><span>Started on</span> <strong>{fmt(book.startedAt)}</strong></div>
+              )}
+              {book.summary ? (
+                <p className="book-summary">{book.summary}</p>
+              ) : (
+                <p className="muted">Waiting on the pile. When you finish it, mark it as read and it will move to your library.</p>
+              )}
             </section>
           )}
 

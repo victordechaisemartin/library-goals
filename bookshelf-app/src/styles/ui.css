@@ -308,3 +308,31 @@
 .drawer-item-title { font-weight: 600; font-size: 14px; color: #2b1d10; }
 .drawer-item-meta { font-size: 12px; color: #7a5a3a; display: flex; gap: 8px; }
 .drawer-empty { padding: 24px 20px; color: #9a7a5a; font: italic 14px var(--serif); }
+
+/* Card labels (category + language) */
+.card-labels { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+.card-label {
+  font: 11px var(--serif);
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--accent, #7a4a26);
+  color: #f5ead3;
+  opacity: 0.85;
+}
+.card-label-lang { opacity: 0.6; }
+
+/* Notion link in meta */
+.card-notion-link {
+  color: #7a5a3a;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.card-notion-link:hover { color: #3a2410; }
+
+/* Book summary from Notion */
+.book-summary {
+  font: italic 14px/1.65 var(--serif);
+  color: #4a3420;
+  margin: 10px 0 0;
+}
