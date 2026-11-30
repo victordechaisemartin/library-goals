@@ -45,7 +45,14 @@ export function BookPiles({ unread, onOpen, onOpenAll }: { unread: Book[]; onOpe
         ),
       )}
       {hidden > 0 && (
-        <button className="pile-more" onClick={onOpenAll}>+{hidden} more to read</button>
+        <button className="pile-more" onClick={onOpenAll} aria-label={`${hidden} more books to read – open list`}>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden focusable="false">
+            <rect x="1"   y="9.5" width="12" height="2.5" rx="0.5" fill="currentColor"/>
+            <rect x="2"   y="6"   width="10" height="2.5" rx="0.5" fill="currentColor" opacity="0.8"/>
+            <rect x="3"   y="2.5" width="8"  height="2.5" rx="0.5" fill="currentColor" opacity="0.6"/>
+          </svg>
+          +{hidden} more
+        </button>
       )}
     </>
   );

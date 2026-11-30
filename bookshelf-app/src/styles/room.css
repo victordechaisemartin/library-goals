@@ -549,17 +549,33 @@ body { font-family: var(--serif); background: #15100b; }
 
 .pile-more {
   position: absolute;
-  left: 1052px;
-  top: 714px;
+  left: 1255px;
+  top: 702px;
   z-index: 5;
-  font: 17px var(--hand);
-  color: #4a3420;
-  border: none;
-  background: none;
-  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: 3px;
+  border: 1px solid #3a2010;
+  background: linear-gradient(150deg, #7a4a28 0%, #4a2810 45%, #6a3e1a 100%);
+  color: #e8d0a0;
+  font: 600 12.5px var(--serif);
   cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.45), inset 0 1px 0 rgba(220,180,100,0.18), inset 0 -1px 0 rgba(0,0,0,0.25);
+  transition: transform 0.12s, box-shadow 0.12s;
 }
-.pile-more:hover { color: #2b1d10; text-decoration: underline; text-decoration-style: dotted; }
+.pile-more:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(220,180,100,0.22), inset 0 -1px 0 rgba(0,0,0,0.25);
+  color: #f5e0b8;
+}
+.pile-more:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.75), 0 3px 8px rgba(0,0,0,0.45);
+}
 .empty-desk {
   position: absolute;
   left: 930px;
