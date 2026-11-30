@@ -403,9 +403,9 @@ body { font-family: var(--serif); background: #15100b; }
 
 .riser {
   position: absolute;
-  left: 606px;
+  left: 539px;
   top: 632px;
-  width: 228px;
+  width: 362px;
   height: 22px;
   z-index: 3;
   border-radius: 3px;
@@ -415,22 +415,22 @@ body { font-family: var(--serif); background: #15100b; }
 
 .monitor {
   position: absolute;
-  left: 622px;
-  top: 506px;
-  width: 196px;
+  left: 565px;
+  top: 410px;
+  width: 310px;
   z-index: 3;
 }
 .screen {
   position: relative;
-  height: 116px;
-  padding: 9px 11px;
-  border: 6px solid;
-  border-color: #282830 #0a0a0c #0a0a0c #1c1c22; /* lighter top = 3D bezel */
-  border-radius: 6px;
+  height: 186px;
+  padding: 14px 17px;
+  border: 7px solid;
+  border-color: #282830 #0a0a0c #0a0a0c #1c1c22;
+  border-radius: 8px;
   background: linear-gradient(160deg, #1b2537, #0f141d);
   color: #d8e6fb;
-  font: 11px/1.25 system-ui, -apple-system, sans-serif;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255,255,255,0.06);
+  font: 15px/1.4 system-ui, -apple-system, sans-serif;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.06);
   overflow: hidden;
 }
 .screen::after {
@@ -440,26 +440,27 @@ body { font-family: var(--serif); background: #15100b; }
   background: linear-gradient(130deg, rgba(255,255,255,0.09) 0% 38%, transparent 38%);
   pointer-events: none;
 }
-.screen-title { font-size: 9px; letter-spacing: 0.18em; color: #8fb0dc; }
-.screen-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 6px 0 5px; text-align: center; }
-.screen-stats b { display: block; font-size: 20px; line-height: 1.05; color: #fff; }
-.screen-stats span { font-size: 9px; color: #9fb4d1; }
-.screen-line { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.screen-title { font-size: 11px; letter-spacing: 0.18em; color: #8fb0dc; }
+.screen-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 8px 0 7px; text-align: center; }
+.screen-stats b { display: block; font-size: 32px; line-height: 1.05; color: #fff; }
+.screen-stats span { font-size: 11px; color: #9fb4d1; }
+.screen-line { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .screen-line.dim { color: #8fa3bf; }
+.screen-line.reading { color: #b0d4ff; font-style: italic; }
 .monitor-neck {
-  width: 20px;
-  height: 16px;
+  width: 32px;
+  height: 25px;
   margin: 0 auto;
   background: linear-gradient(90deg, #8c9098, #dcdee2 50%, #9ea2a8);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
 }
 .monitor-base {
-  width: 62px;
-  height: 7px;
+  width: 98px;
+  height: 11px;
   margin: 0 auto;
-  border-radius: 3px 3px 2px 2px;
+  border-radius: 4px 4px 3px 3px;
   background: linear-gradient(to bottom, #d2d4d8, #b8babc);
-  box-shadow: 0 2px 3px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.40);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.40);
 }
 
 .mat {
