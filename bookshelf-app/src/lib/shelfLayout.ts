@@ -70,7 +70,14 @@ export function thickness(pages?: number): number {
 
 /** Book height on the shelf as a share of the shelf's inner height. */
 export function heightRatio(book: Book): number {
-  return 0.72 + hash01(book.id + 'h') * 0.22;
+  return 0.68 + hash01(book.id + 'h') * 0.28;
+}
+
+/** Binding style: explicit bookStyle or derived from the id so it's always stable. */
+export function deriveStyle(book: Book): 'leather' | 'cloth' | 'paperback' {
+  if (book.bookStyle) return book.bookStyle;
+  const h = hash01(book.id + 'style');
+  return h < 0.42 ? 'leather' : h < 0.78 ? 'cloth' : 'paperback';
 }
 
 /** Readable title colour on a spine: dark ink on light covers, gold on dark leather. */

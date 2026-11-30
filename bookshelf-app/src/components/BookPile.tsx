@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Book } from '../types';
-import { PILE_SPOTS, hash01, layoutPiles, spineInk, thickness } from '../lib/shelfLayout';
+import { PILE_SPOTS, deriveStyle, hash01, layoutPiles, spineInk, thickness } from '../lib/shelfLayout';
 
 /** Unread books stacked on the desk, newest on top. */
 export function BookPiles({ unread, onOpen }: { unread: Book[]; onOpen: (id: string) => void }) {
@@ -18,7 +18,7 @@ export function BookPiles({ unread, onOpen }: { unread: Book[]; onOpen: (id: str
               return (
                 <button
                   key={b.id}
-                  className="pile-book"
+                  className={`pile-book pile-book-${deriveStyle(b)}`}
                   data-pile-id={b.id}
                   style={
                     {

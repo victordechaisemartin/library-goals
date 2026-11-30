@@ -19,6 +19,8 @@ export type Book = {
   rating?: number;
   review?: string;
   learnings?: string[];
+  /** Visual binding style. If absent, derived from the book id. */
+  bookStyle?: 'leather' | 'cloth' | 'paperback';
 };
 
 export type ReadDetails = {
@@ -28,7 +30,7 @@ export type ReadDetails = {
   learnings?: string[];
 };
 
-export type NewBook = Pick<Book, 'title' | 'author' | 'pages' | 'color'>;
+export type NewBook = Pick<Book, 'title' | 'author' | 'pages' | 'color' | 'bookStyle'>;
 
 /** Leather and paperback tones taken from the photo. */
 export const SPINE_COLORS = [

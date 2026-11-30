@@ -1,6 +1,25 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { SPINE_COLORS, type Book, type ReadDetails } from '../types';
 
+type BindingStyle = 'leather' | 'cloth' | 'paperback';
+const BINDING_OPTS: Array<{ val: BindingStyle; label: string }> = [
+  { val: 'leather', label: 'Leather' },
+  { val: 'cloth', label: 'Cloth' },
+  { val: 'paperback', label: 'Paperback' },
+];
+export function StylePicker({ value, onChange }: { value?: BindingStyle; onChange: (s: BindingStyle | undefined) => void }) {
+  return (
+    <div className="style-picker">
+      {BINDING_OPTS.map(({ val, label }) => (
+        <button type="button" key={val} className={`style-opt style-opt-${val}${value === val ? ' on' : ''}`}
+          onClick={() => onChange(value === val ? undefined : val)}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 const fmt = (iso?: string) =>
   iso
     ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(
@@ -111,7 +130,7 @@ export function BookModal({
     review: book.review,
     learnings: book.learnings,
   });
-  const [info, setInfo] = useState({ title: book.title, author: book.author, pages: book.pages, color: book.color });
+  const [info, setInfo] = useState({ title: book.title, author: book.author, pages: book.pages, color: book.color, bookStyle: book.bookStyle });
   const isRead = book.status === 'read';
 
   return (
@@ -192,6 +211,7 @@ export function BookModal({
               author: info.author.trim(),
               pages: info.pages || undefined,
               color: info.color,
+              bookStyle: info.bookStyle,
               ...(isRead ? clean(details) : {}),
             });
             setMode('view');
@@ -214,6 +234,10 @@ export function BookModal({
           <div className="field">
             <span>Spine colour</span>
             <ColorPicker value={info.color} onChange={(color) => setInfo({ ...info, color })} />
+          </div>
+          <div className="field">
+            <span>Binding style</span>
+            <StylePicker value={info.bookStyle} onChange={(bookStyle) => setInfo({ ...info, bookStyle })} />
           </div>
           {isRead && <ReadFields value={details} onChange={setDetails} />}
           <footer className="card-actions">

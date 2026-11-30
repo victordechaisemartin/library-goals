@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { SPINE_COLORS, type NewBook } from '../types';
-import { ColorPicker, Modal } from './BookModal';
+import { ColorPicker, Modal, StylePicker } from './BookModal';
 
 export function AddBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (b: NewBook) => void }) {
   const [book, setBook] = useState<NewBook>({
@@ -40,6 +40,10 @@ export function AddBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (
         <div className="field">
           <span>Spine colour</span>
           <ColorPicker value={book.color} onChange={(color) => setBook({ ...book, color })} />
+        </div>
+        <div className="field">
+          <span>Binding style</span>
+          <StylePicker value={book.bookStyle} onChange={(bookStyle) => setBook({ ...book, bookStyle })} />
         </div>
         <footer className="card-actions">
           <button type="submit" className="btn btn-primary">Put it on my desk</button>
