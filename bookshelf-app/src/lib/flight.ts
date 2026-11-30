@@ -1,4 +1,5 @@
 import { STAGE_W } from './shelfLayout';
+import { playThud } from './sound';
 
 /**
  * Animates a book from where it was (fromRect, captured before the state
@@ -65,6 +66,7 @@ export function flyBook(fromRect: DOMRect, destEl: HTMLElement) {
   const finish = () => {
     destEl.style.visibility = '';
     wrap.remove();
+    playThud();
     destEl.animate(
       [{ transform: 'translateY(-6px)' }, { transform: 'translateY(0)' }],
       { duration: 260, easing: 'cubic-bezier(.3,1.6,.5,1)' },

@@ -626,3 +626,40 @@ body { font-family: var(--serif); background: #15100b; }
 .sticky-note:focus-visible { box-shadow: 2px 6px 10px rgba(60, 40, 0, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.85); }
 
 .flight { will-change: transform; }
+
+/* ───────── Dust particles ───────── */
+
+.dust { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes dust-drift {
+    0%   { transform: translateY(0);      opacity: 0;    }
+    6%   {                                opacity: 0.65; }
+    94%  {                                opacity: 0.40; }
+    100% { transform: translateY(-130px); opacity: 0;    }
+  }
+  .dust-p {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: rgba(255, 240, 200, 0.70);
+    animation: dust-drift var(--dur, 15s) var(--dl, 0s) infinite linear;
+  }
+}
+
+/* ───────── Evening mode (applied to .stage after 20:00) ───────── */
+
+.evening .wall {
+  background: linear-gradient(#262035 0%, #2f2840 35%, #35303a);
+}
+.evening .ceiling-light {
+  background:
+    radial-gradient(circle at 50% 50%, #fff8e8 0 40%,
+      rgba(255,230,170,0.65) 46%, rgba(255,205,130,0.22) 56%, transparent 65%);
+  box-shadow: 0 18px 55px 8px rgba(255,170,60,0.26);
+}
+.evening .room-light {
+  background:
+    radial-gradient(ellipse 55% 48% at 50% 0%, rgba(255,195,90,0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 25% at 50% 0%, rgba(255,210,110,0.14) 0%, transparent 55%);
+}
