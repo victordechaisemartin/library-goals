@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useReducer } from 'react';
 import type { Book, NewBook, ReadDetails } from '../types';
 import { SEED_BOOKS } from '../data/seed';
+import { mapNotionBooks, normalizeForCompare } from '../data/notion-import';
 
 /**
  * All reading data lives here. v1 persists to localStorage; to move to a
@@ -15,7 +16,10 @@ type Action =
   | { type: 'update'; id: string; patch: Partial<Book> }
   | { type: 'backToDesk'; id: string }
   | { type: 'remove'; id: string }
-  | { type: 'reset'; books: Book[] };
+  | { type: 'reset'; books: Book[] }
+  | { type: 'batchAdd'; books: Book[] }
+  | { type: 'setReading'; id: string; on: boolean }
+  | { type: 'toggleOnDesk'; id: string };
 
 function reducer(books: Book[], action: Action): Book[] {
   switch (action.type) {
@@ -32,7 +36,7 @@ function reducer(books: Book[], action: Action): Book[] {
     case 'markRead':
       return books.map((b) =>
         b.id === action.id
-          ? { ...b, ...action.details, status: 'read', shelvedAt: Date.now() }
+          ? { ...b, ...action.details, status: 'read', shelvedAt: Date.now(), currentlyReading: undefined }
           : b,
       );
     case 'update':
@@ -47,17 +51,39 @@ function reducer(books: Book[], action: Action): Book[] {
       return books.filter((b) => b.id !== action.id);
     case 'reset':
       return action.books;
+    case 'batchAdd': {
+      const ids = new Set(books.map((b) => b.id));
+      const norms = new Set(books.map((b) => normalizeForCompare(b.title + b.author)));
+      const toAdd = action.books.filter(
+        (b) => !ids.has(b.id) && !norms.has(normalizeForCompare(b.title + b.author)),
+      );
+      return toAdd.length ? [...books, ...toAdd] : books;
+    }
+    case 'setReading':
+      return books.map((b) =>
+        b.id === action.id
+          ? { ...b, currentlyReading: action.on || undefined }
+          : action.on ? { ...b, currentlyReading: undefined } : b,
+      );
+    case 'toggleOnDesk':
+      return books.map((b) => (b.id === action.id ? { ...b, onDesk: !b.onDesk || undefined } : b));
   }
 }
 
 function load(): Book[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as Book[];
+    if (raw) {
+      const existing = JSON.parse(raw) as Book[];
+      if (existing.length > 0 && !existing.every((b) => b.id.startsWith('seed-'))) {
+        return existing;
+      }
+    }
   } catch {
-    /* storage unavailable or corrupted — fall back to examples */
+    /* storage unavailable or corrupted */
   }
-  return SEED_BOOKS;
+  // First load (empty or only seed books): auto-import Notion list
+  return mapNotionBooks();
 }
 
 export function useLibrary() {
@@ -86,5 +112,8 @@ export function useLibrary() {
     removeBook: useCallback((id: string) => dispatch({ type: 'remove', id }), []),
     startEmpty: useCallback(() => dispatch({ type: 'reset', books: [] }), []),
     loadExamples: useCallback(() => dispatch({ type: 'reset', books: SEED_BOOKS }), []),
+    batchAdd: useCallback((incoming: Book[]) => dispatch({ type: 'batchAdd', books: incoming }), []),
+    setReading: useCallback((id: string, on: boolean) => dispatch({ type: 'setReading', id, on }), []),
+    toggleOnDesk: useCallback((id: string) => dispatch({ type: 'toggleOnDesk', id }), []),
   };
 }

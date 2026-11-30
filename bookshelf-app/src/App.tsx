@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, useEffect } from 'react';
 import { useLibrary } from './store/useLibrary';
 import { Room } from './components/Room';
 import { Library } from './components/Library';
@@ -6,6 +6,7 @@ import { Desk } from './components/Desk';
 import { BookModal } from './components/BookModal';
 import { AddBookModal } from './components/AddBookModal';
 import { flyBook } from './lib/flight';
+import { mapNotionBooks, normalizeForCompare } from './data/notion-import';
 
 type PendingFlight = { id: string; from: DOMRect; to: 'shelf' | 'pile' } | null;
 
@@ -17,7 +18,14 @@ export default function App() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
   const pending = useRef<PendingFlight>(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const id = setTimeout(() => setToast(null), 3500);
+    return () => clearTimeout(id);
+  }, [toast]);
 
   // After the books re-render, fly the moved book from its old spot to its new one.
   useLayoutEffect(() => {
@@ -30,6 +38,18 @@ export default function App() {
 
   const openBook = lib.books.find((b) => b.id === openId);
   const read = lib.books.filter((b) => b.status === 'read');
+
+  const importNotion = () => {
+    const incoming = mapNotionBooks();
+    const ids = new Set(lib.books.map((b) => b.id));
+    const norms = new Set(lib.books.map((b) => normalizeForCompare(b.title + b.author)));
+    const count = incoming.filter(
+      (b) => !ids.has(b.id) && !norms.has(normalizeForCompare(b.title + b.author)),
+    ).length;
+    lib.batchAdd(incoming);
+    setToast(count === 0 ? 'Already up to date — 0 books added.' : `${count} book${count !== 1 ? 's' : ''} added from your Notion list.`);
+    setMenuOpen(false);
+  };
 
   const exportBackup = () => {
     const blob = new Blob([JSON.stringify(lib.books, null, 2)], { type: 'application/json' });
@@ -54,6 +74,7 @@ export default function App() {
           <button className="tool-btn" aria-label="Menu" onClick={() => setMenuOpen((o) => !o)}>⋯</button>
           {menuOpen && (
             <div className="menu" onMouseLeave={() => setMenuOpen(false)}>
+              <button onClick={importNotion}>Import from Notion list</button>
               <button onClick={exportBackup}>Download a backup (JSON)</button>
               <button onClick={() => { lib.loadExamples(); setMenuOpen(false); }}>Reload example books</button>
               <button onClick={() => { lib.startEmpty(); setMenuOpen(false); }}>Start with an empty room</button>
@@ -96,6 +117,8 @@ export default function App() {
           }}
         />
       )}
+
+      {toast && <div className="toast">{toast}</div>}
     </>
   );
 }

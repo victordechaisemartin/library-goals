@@ -216,3 +216,19 @@
   .field-row { flex-direction: column; gap: 0; }
   .narrow { width: 100%; }
 }
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #3a2410;
+  color: #f5ead3;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font: 13px var(--serif);
+  pointer-events: none;
+  z-index: 2000;
+  animation: toast-in 0.2s ease;
+}
+@keyframes toast-in { from { opacity: 0; transform: translateX(-50%) translateY(8px); } }
